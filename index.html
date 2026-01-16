@@ -1,1 +1,211 @@
-kaka
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support • Datenschutz • Kontakt</title>
+  <meta name="description" content="Support, Datenschutz und Kontaktangaben." />
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; margin: 0; }
+    header, main, footer { max-width: 860px; margin: 0 auto; padding: 24px; }
+    header { padding-top: 24px; }
+    h1 { margin: 10px 0 10px 0; font-size: 1.8rem; }
+    h2 { margin-top: 28px; font-size: 1.2rem; }
+    h3 { margin-top: 18px; font-size: 1rem; }
+    nav a { margin-right: 14px; text-decoration: none; }
+    .card { border: 1px solid rgba(127,127,127,.25); border-radius: 14px; padding: 18px; margin-top: 14px; }
+    .muted { opacity: .75; }
+    ul { padding-left: 18px; }
+    a { word-break: break-word; }
+
+    /* Language switch */
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .switch {
+      position: relative;
+      width: 52px;
+      height: 28px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #bbb;
+      border-radius: 34px;
+      transition: .2s;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: .2s;
+    }
+    input:checked + .slider {
+      background-color: #4f8cff;
+    }
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="lang-switch">
+      <span>DE</span>
+      <label class="switch">
+        <input type="checkbox" id="langToggle" />
+        <span class="slider"></span>
+      </label>
+      <span>EN</span>
+    </div>
+
+    <!-- DE -->
+    <div data-lang="de" class="active">
+      <h1>Support, Datenschutz und Kontakt</h1>
+      <p class="muted">Diese Seite ist für den App Store gedacht und kann direkt als GitHub-Pages-Website verwendet werden.</p>
+      <nav>
+        <a href="#support-de">Support</a>
+        <a href="#datenschutz-de">Datenschutz</a>
+        <a href="#kontakt-de">Kontaktangaben</a>
+      </nav>
+    </div>
+
+    <!-- EN -->
+    <div data-lang="en">
+      <h1>Support, Privacy and Contact</h1>
+      <p class="muted">This page is intended for the App Store and can be used directly as a GitHub Pages website.</p>
+      <nav>
+        <a href="#support-en">Support</a>
+        <a href="#privacy-en">Privacy</a>
+        <a href="#contact-en">Contact details</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SUPPORT DE -->
+    <section id="support-de" class="card" data-lang="de" class="active">
+      <h2>Support</h2>
+      <p>Wenn du Hilfe brauchst oder einen Fehler melden möchtest, kontaktiere uns bitte per E-Mail und beschreibe kurz:</p>
+      <ul>
+        <li>Gerät und iOS-Version</li>
+        <li>App-Version</li>
+        <li>Was genau passiert und wie es reproduziert werden kann</li>
+        <li>Optional: Screenshot</li>
+      </ul>
+      <p>Support-E-Mail: <a href="mailto:support@deinedomain.ch">support@deinedomain.ch</a></p>
+    </section>
+
+    <!-- SUPPORT EN -->
+    <section id="support-en" class="card" data-lang="en">
+      <h2>Support</h2>
+      <p>If you need help or want to report a bug, please contact us by email and include:</p>
+      <ul>
+        <li>Device and iOS version</li>
+        <li>App version</li>
+        <li>What happens and how it can be reproduced</li>
+        <li>Optional: screenshot</li>
+      </ul>
+      <p>Support email: <a href="mailto:support@deinedomain.ch">support@deinedomain.ch</a></p>
+    </section>
+
+    <!-- PRIVACY DE -->
+    <section id="datenschutz-de" class="card" data-lang="de" class="active">
+      <h2>Datenschutz</h2>
+      <p>Der Schutz deiner Daten ist wichtig. Diese App sammelt oder verkauft keine personenbezogenen Daten für Werbezwecke.</p>
+
+      <h3>Welche Daten werden verarbeitet?</h3>
+      <ul>
+        <li><strong>In-App-Daten:</strong> Inhalte bleiben grundsätzlich auf deinem Gerät.</li>
+        <li><strong>iCloud (optional):</strong> Bei aktivierter Synchronisation werden Daten in deinem iCloud-Account gespeichert.</li>
+        <li><strong>Support:</strong> Bei Kontaktaufnahme werden die von dir gesendeten Informationen zur Bearbeitung verwendet.</li>
+      </ul>
+
+      <h3>Berechtigungen</h3>
+      <ul>
+        <li><strong>Kamera und Fotos (optional):</strong> Nur bei Nutzung entsprechender Funktionen.</li>
+      </ul>
+
+      <p>Datenschutz-Kontakt: <a href="mailto:privacy@deinedomain.ch">privacy@deinedomain.ch</a></p>
+      <p class="muted">Stand: 16.01.2026</p>
+    </section>
+
+    <!-- PRIVACY EN -->
+    <section id="privacy-en" class="card" data-lang="en">
+      <h2>Privacy</h2>
+      <p>Your privacy matters. This app does not collect or sell personal data for advertising purposes.</p>
+
+      <h3>Which data is processed?</h3>
+      <ul>
+        <li><strong>In-app data:</strong> Data you create stays on your device.</li>
+        <li><strong>iCloud (optional):</strong> If enabled, data is stored in your iCloud account.</li>
+        <li><strong>Support:</strong> Information you send is used only to answer your request.</li>
+      </ul>
+
+      <h3>Permissions</h3>
+      <ul>
+        <li><strong>Camera and photos (optional):</strong> Only when you use related features.</li>
+      </ul>
+
+      <p>Privacy contact: <a href="mailto:privacy@deinedomain.ch">privacy@deinedomain.ch</a></p>
+      <p class="muted">Last updated: 2026-01-16</p>
+    </section>
+
+    <!-- CONTACT DE -->
+    <section id="kontakt-de" class="card" data-lang="de" class="active">
+      <h2>Kontaktangaben</h2>
+      <p><strong>Verantwortlich:</strong> Dein Name oder Firma</p>
+      <p><strong>E-Mail:</strong> <a href="mailto:kontakt@deinedomain.ch">kontakt@deinedomain.ch</a></p>
+      <p><strong>Adresse:</strong> Strasse 1, 8000 Zürich, Schweiz</p>
+    </section>
+
+    <!-- CONTACT EN -->
+    <section id="contact-en" class="card" data-lang="en">
+      <h2>Contact details</h2>
+      <p><strong>Responsible:</strong> Your name or company</p>
+      <p><strong>Email:</strong> <a href="mailto:kontakt@deinedomain.ch">kontakt@deinedomain.ch</a></p>
+      <p><strong>Address:</strong> Street 1, 8000 Zurich, Switzerland</p>
+    </section>
+  </main>
+
+  <footer class="muted">
+    <p>© <span id="year"></span> Deine App</p>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById("langToggle");
+    const sections = document.querySelectorAll("[data-lang]");
+
+    function updateLanguage(isEnglish) {
+      sections.forEach(el => {
+        el.classList.toggle("active", el.dataset.lang === (isEnglish ? "en" : "de"));
+      });
+      document.documentElement.lang = isEnglish ? "en" : "de-CH";
+    }
+
+    toggle.addEventListener("change", () => updateLanguage(toggle.checked));
+    updateLanguage(false);
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
