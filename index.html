@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Support • Privacy • Contact</title>
-  <meta name="description" content="Support, privacy and contact details." />
+  <title>Perfect Gap Tap • Support • Privacy • Contact</title>
+  <meta name="description" content="Perfect Gap Tap – support, privacy and contact details." />
 
   <style>
     :root { color-scheme: light dark; }
@@ -13,34 +13,33 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
       margin: 0;
-      background: radial-gradient(1200px 600px at 20% 0%, rgba(79,140,255,.18), transparent 55%),
-                  radial-gradient(900px 500px at 85% 10%, rgba(120,200,255,.14), transparent 55%),
-                  linear-gradient(180deg, rgba(127,127,127,.06), transparent 40%);
+      background:
+        radial-gradient(1200px 600px at 18% 0%, rgba(79,140,255,.20), transparent 55%),
+        radial-gradient(900px 500px at 86% 12%, rgba(120,200,255,.16), transparent 55%),
+        linear-gradient(180deg, rgba(127,127,127,.06), transparent 42%);
     }
-
-    .wrap{ max-width: 940px; margin: 0 auto; padding: 28px 18px 44px; }
 
     header{
       position: sticky;
       top: 0;
+      z-index: 10;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      background: rgba(255,255,255,.55);
+      background: rgba(255,255,255,.60);
       border-bottom: 1px solid rgba(127,127,127,.18);
-      z-index: 5;
     }
     @media (prefers-color-scheme: dark){
-      header{ background: rgba(20,20,20,.55); }
+      header{ background: rgba(18,18,18,.60); }
     }
 
     .topbar{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 14px 18px;
-      max-width: 940px;
-      margin: 0 auto;
     }
 
     .brand{
@@ -49,19 +48,31 @@
       gap: 10px;
       min-width: 0;
     }
-    .dot{
-      width: 12px; height: 12px; border-radius: 50%;
-      background: linear-gradient(135deg, rgba(79,140,255,1), rgba(120,200,255,1));
-      box-shadow: 0 10px 30px rgba(79,140,255,.35);
+
+    /* Small "gap ring" logo */
+    .mark{
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background:
+        conic-gradient(from 300deg,
+          rgba(79,140,255,1) 0 320deg,
+          rgba(79,140,255,0) 320deg 360deg);
+      -webkit-mask: radial-gradient(circle at 50% 50%, transparent 48%, #000 49%);
+      mask: radial-gradient(circle at 50% 50%, transparent 48%, #000 49%);
+      box-shadow: 0 14px 32px rgba(79,140,255,.30);
       flex: 0 0 auto;
     }
+
     .brand-title{
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: .2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .brand-sub{ opacity: .72; font-size: .95rem; margin-top: 2px; }
+
+    .wrap{ max-width: 980px; margin: 0 auto; padding: 24px 18px 46px; }
 
     nav a{
       text-decoration: none;
@@ -72,18 +83,18 @@
 
     h1{
       margin: 18px 0 8px;
-      font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+      font-size: clamp(1.7rem, 2.8vw, 2.2rem);
       letter-spacing: .2px;
     }
-    .subtitle{ opacity: .78; margin: 0 0 18px; }
+    .subtitle{ opacity: .78; margin: 0 0 14px; max-width: 70ch; }
 
     .grid{
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
-    @media (min-width: 860px){
+    @media (min-width: 900px){
       .grid{ grid-template-columns: 1fr 1fr; }
       .span2{ grid-column: 1 / -1; }
     }
@@ -92,12 +103,12 @@
       border: 1px solid rgba(127,127,127,.22);
       border-radius: 18px;
       padding: 18px;
-      background: rgba(255,255,255,.60);
+      background: rgba(255,255,255,.62);
       box-shadow: 0 18px 40px rgba(0,0,0,.06);
     }
     @media (prefers-color-scheme: dark){
       .card{
-        background: rgba(24,24,24,.60);
+        background: rgba(24,24,24,.62);
         box-shadow: 0 18px 40px rgba(0,0,0,.25);
       }
     }
@@ -121,14 +132,12 @@
       white-space: nowrap;
     }
 
-    /* Language switch (EN default, toggle to DE) */
+    /* Language switch: EN default, toggle to DE */
     .lang{
       display:flex;
       align-items:center;
       gap: 10px;
     }
-    .lang small{ opacity: .75; }
-
     .switch{
       position: relative;
       width: 58px;
@@ -157,26 +166,38 @@
     input:checked + .slider{
       background: linear-gradient(135deg, rgba(79,140,255,.95), rgba(120,200,255,.95));
     }
-    input:checked + .slider:before{
-      transform: translateX(28px);
-    }
+    input:checked + .slider:before{ transform: translateX(28px); }
 
     /* Language blocks */
     [data-lang]{ display:none; }
     [data-lang].active{ display:block; }
 
+    a{ word-break: break-word; }
+
     footer{
       margin-top: 22px;
       padding-top: 12px;
       border-top: 1px solid rgba(127,127,127,.18);
-      opacity: .8;
+      opacity: .82;
       font-size: .95rem;
     }
 
-    a{ word-break: break-word; }
-    code{
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      font-size: .92em;
+    .two-col{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (min-width: 900px){
+      .two-col{ grid-template-columns: 1fr 1fr; }
+    }
+
+    .note{
+      border-left: 3px solid rgba(79,140,255,.7);
+      padding: 8px 12px;
+      background: rgba(79,140,255,.08);
+      border-radius: 12px;
+      margin-top: 12px;
     }
   </style>
 </head>
@@ -185,8 +206,11 @@
   <header>
     <div class="topbar">
       <div class="brand" aria-label="Site title">
-        <span class="dot" aria-hidden="true"></span>
-        <div class="brand-title">Support • Privacy • Contact</div>
+        <span class="mark" aria-hidden="true"></span>
+        <div style="min-width:0;">
+          <div class="brand-title">Perfect Gap Tap</div>
+          <div class="brand-sub">Support • Privacy • Contact</div>
+        </div>
       </div>
 
       <div class="lang" aria-label="Language switch">
@@ -202,10 +226,13 @@
   </header>
 
   <div class="wrap">
-    <!-- EN HEADER -->
+    <!-- EN INTRO -->
     <div data-lang="en" class="active">
-      <h1>Support, Privacy and Contact</h1>
-      <p class="subtitle">This page is intended for the App Store and can be hosted via GitHub Pages.</p>
+      <h1>Perfect Gap Tap – Support & Privacy</h1>
+      <p class="subtitle">
+        Perfect Gap Tap is the quick-reaction ring game: time your tap, shoot through the gap, and keep the streak alive.
+        Here you find support, privacy information, and contact details for the App Store listing.
+      </p>
       <nav aria-label="Navigation">
         <a href="#support-en">Support</a>
         <a href="#privacy-en">Privacy</a>
@@ -213,14 +240,17 @@
       </nav>
     </div>
 
-    <!-- DE HEADER -->
+    <!-- DE INTRO -->
     <div data-lang="de">
-      <h1>Support, Datenschutz und Kontakt</h1>
-      <p class="subtitle">Diese Seite ist für den App Store gedacht und kann über GitHub Pages veröffentlicht werden.</p>
+      <h1>Perfect Gap Tap – Support & Datenschutz</h1>
+      <p class="subtitle">
+        Perfect Gap Tap ist das schnelle Reaktionsspiel mit dem Ring: Tap im richtigen Moment, flieg durch den Gap und halte deine Serie am Leben.
+        Hier findest du Support, Datenschutzinfos und Kontaktangaben für den App-Store-Eintrag.
+      </p>
       <nav aria-label="Navigation">
         <a href="#support-de">Support</a>
         <a href="#privacy-de">Datenschutz</a>
-        <a href="#contact-de">Kontaktangaben</a>
+        <a href="#contact-de">Kontakt</a>
       </nav>
     </div>
 
@@ -228,61 +258,95 @@
       <!-- SUPPORT EN -->
       <section id="support-en" class="card span2" data-lang="en">
         <h2>Support</h2>
-        <p>If you need help or want to report a bug, please email us and include:</p>
-        <ul>
-          <li>Your device model and iOS version</li>
-          <li>The app version</li>
-          <li>What happened and how to reproduce it</li>
-          <li>Optional: screenshot</li>
-        </ul>
-        <p style="margin-top:12px;">
-          Email: <a href="mailto:Jesters.crown@icloud.com">Jesters.crown@icloud.com</a>
+        <p>
+          For support requests, feature feedback, or bug reports, email:
+          <a href="mailto:Jesters.crown@icloud.com">Jesters.crown@icloud.com</a>
         </p>
+
+        <div class="two-col">
+          <div>
+            <h3>When reporting a bug, please include</h3>
+            <ul>
+              <li>iPhone/iPad model and iOS version</li>
+              <li>App version</li>
+              <li>What you expected vs. what happened</li>
+              <li>Steps to reproduce (if possible)</li>
+              <li>Optional: screenshot or screen recording</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Response time</h3>
+            <p class="muted">
+              We usually reply within a reasonable timeframe. If you do not hear back, please check your spam folder.
+            </p>
+            <div class="note">
+              <strong>Tip:</strong> If the game crashes, telling us what you did right before the crash helps a lot.
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- SUPPORT DE -->
       <section id="support-de" class="card span2" data-lang="de">
         <h2>Support</h2>
-        <p>Wenn du Hilfe brauchst oder einen Fehler melden möchtest, schreibe uns bitte eine E-Mail und nenne:</p>
-        <ul>
-          <li>Gerätemodell und iOS-Version</li>
-          <li>App-Version</li>
-          <li>Was genau passiert ist und wie man es nachstellen kann</li>
-          <li>Optional: Screenshot</li>
-        </ul>
-        <p style="margin-top:12px;">
-          E-Mail: <a href="mailto:Jesters.crown@icloud.com">Jesters.crown@icloud.com</a>
+        <p>
+          Für Support, Feedback oder Fehlermeldungen schreibe bitte an:
+          <a href="mailto:Jesters.crown@icloud.com">Jesters.crown@icloud.com</a>
         </p>
+
+        <div class="two-col">
+          <div>
+            <h3>Bei einer Fehlermeldung bitte angeben</h3>
+            <ul>
+              <li>iPhone/iPad-Modell und iOS-Version</li>
+              <li>App-Version</li>
+              <li>Erwartetes Verhalten vs. tatsächliches Verhalten</li>
+              <li>Schritte zum Nachstellen (wenn möglich)</li>
+              <li>Optional: Screenshot oder Screen-Recording</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Rückmeldung</h3>
+            <p class="muted">
+              Wir antworten in der Regel zeitnah. Falls du nichts siehst, prüfe bitte auch den Spam-Ordner.
+            </p>
+            <div class="note">
+              <strong>Tipp:</strong> Wenn die App abstürzt, hilft der letzte Schritt direkt davor extrem beim Debuggen.
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- PRIVACY EN -->
       <section id="privacy-en" class="card span2" data-lang="en">
         <h2>Privacy</h2>
         <p>
-          This game shows ads using <strong>Google AdMob</strong> and connects to <strong>Apple Game Center</strong>.
-          The game itself does not use the camera.
+          Perfect Gap Tap displays ads via <strong>Google AdMob</strong> and supports <strong>Apple Game Center</strong>.
+          Depending on your device settings and region, ad delivery and measurement can involve data processing by Google,
+          and Game Center features are processed by Apple under your Apple account settings.
         </p>
 
-        <h3>Advertising (Google AdMob)</h3>
+        <h3>Google AdMob (Advertising)</h3>
         <p class="muted">
-          AdMob may collect and process information to deliver ads, measure performance, and prevent fraud.
-          This can include device identifiers, IP address, approximate location (derived from IP), and ad interaction data.
-          Depending on your settings and region, ads may be personalized.
+          Google (AdMob) may process information to:
+          show ads, measure ad performance, limit ad frequency, and detect fraud/abuse.
+          This can include identifiers and technical data (for example device identifiers, IP address, and ad interaction signals).
+          If you allow it, ads may be personalized.
         </p>
         <ul>
           <li>Google Privacy Policy: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">policies.google.com/privacy</a></li>
           <li>Google Ads Settings: <a href="https://adssettings.google.com/" rel="noopener" target="_blank">adssettings.google.com</a></li>
         </ul>
 
-        <h3>Game Center</h3>
+        <h3>Apple Game Center</h3>
         <p class="muted">
-          When you use Game Center features (for example leaderboards or achievements), data is handled by Apple and linked to your Apple ID
-          according to your Game Center and Apple account settings.
+          If you use leaderboards, achievements, or similar features, Apple processes the related data through Game Center,
+          connected to your Apple ID, based on your Apple and Game Center settings.
         </p>
 
         <h3>Contact</h3>
         <p>
-          Privacy questions: <a href="mailto:Jesters.crown@icloud.com">Jesters.crown@icloud.com</a>
+          Privacy requests: <a href="mailto:Jesters.crown@icloud.com">Jesters.crown@icloud.com</a>
         </p>
 
         <p class="muted" style="margin-top:10px;">Last updated: <time datetime="2026-01-16">2026-01-16</time></p>
@@ -292,30 +356,32 @@
       <section id="privacy-de" class="card span2" data-lang="de">
         <h2>Datenschutz</h2>
         <p>
-          Dieses Spiel zeigt Werbung über <strong>Google AdMob</strong> und verbindet sich automatisch mit <strong>Apple Game Center</strong>.
-          Die Kamera wird nicht verwendet.
+          Perfect Gap Tap zeigt Werbung über <strong>Google AdMob</strong> und unterstützt <strong>Apple Game Center</strong>.
+          Je nach Geräte-Einstellungen und Region kann die Auslieferung und Messung von Werbung eine Datenverarbeitung durch Google beinhalten.
+          Game-Center-Funktionen werden von Apple gemäss deinen Apple- und Game-Center-Einstellungen verarbeitet.
         </p>
 
-        <h3>Werbung (Google AdMob)</h3>
+        <h3>Google AdMob (Werbung)</h3>
         <p class="muted">
-          AdMob kann Informationen verarbeiten, um Werbung anzuzeigen, die Leistung zu messen und Betrug zu verhindern.
-          Dazu können Gerätekennungen, IP-Adresse, ungefähre Standortdaten (aus der IP abgeleitet) sowie Interaktionen mit Werbung gehören.
-          Je nach Region und Einstellungen kann Werbung personalisiert sein.
+          Google (AdMob) kann Informationen verarbeiten, um:
+          Werbung anzuzeigen, die Werbeleistung zu messen, die Häufigkeit zu begrenzen sowie Betrug/Missbrauch zu erkennen.
+          Dazu gehören u. a. Kennungen und technische Daten (z. B. Gerätekennungen, IP-Adresse und Interaktionssignale).
+          Wenn du es erlaubst, kann Werbung personalisiert sein.
         </p>
         <ul>
           <li>Google Datenschutzerklärung: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">policies.google.com/privacy</a></li>
           <li>Google Anzeigen-Einstellungen: <a href="https://adssettings.google.com/" rel="noopener" target="_blank">adssettings.google.com</a></li>
         </ul>
 
-        <h3>Game Center</h3>
+        <h3>Apple Game Center</h3>
         <p class="muted">
-          Wenn du Game-Center-Funktionen nutzt (z. B. Bestenlisten oder Erfolge), werden Daten von Apple verarbeitet und mit deiner Apple-ID verknüpft,
-          gemäss deinen Game-Center- und Apple-Account-Einstellungen.
+          Wenn du Bestenlisten, Erfolge oder ähnliche Funktionen nutzt, verarbeitet Apple die dazugehörigen Daten über Game Center
+          und verknüpft sie mit deiner Apple-ID, basierend auf deinen Apple- und Game-Center-Einstellungen.
         </p>
 
         <h3>Kontakt</h3>
         <p>
-          Fragen zum Datenschutz: <a href="mailto:Jesters.crown@icloud.com">Jesters.crown@icloud.com</a>
+          Datenschutzanfragen: <a href="mailto:Jesters.crown@icloud.com">Jesters.crown@icloud.com</a>
         </p>
 
         <p class="muted" style="margin-top:10px;">Stand: <time datetime="2026-01-16">16.01.2026</time></p>
@@ -325,21 +391,21 @@
       <section id="contact-en" class="card" data-lang="en">
         <h2>Contact</h2>
         <p><strong>Email:</strong> <a href="mailto:Jesters.crown@icloud.com">Jesters.crown@icloud.com</a></p>
-        <p class="muted">You can use this email for support and privacy requests.</p>
+        <p class="muted">For support and privacy requests.</p>
       </section>
 
       <!-- CONTACT DE -->
       <section id="contact-de" class="card" data-lang="de">
-        <h2>Kontaktangaben</h2>
+        <h2>Kontakt</h2>
         <p><strong>E-Mail:</strong> <a href="mailto:Jesters.crown@icloud.com">Jesters.crown@icloud.com</a></p>
-        <p class="muted">Diese E-Mail gilt für Support- und Datenschutzanfragen.</p>
+        <p class="muted">Für Support- und Datenschutzanfragen.</p>
       </section>
     </div>
 
     <footer class="muted">
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
-        <div>© <span id="year"></span></div>
-        <div class="pill">EN default • Toggle to DE</div>
+        <div>© <span id="year"></span> Perfect Gap Tap</div>
+        <div class="pill">English default • Switch to Deutsch</div>
       </div>
     </footer>
   </div>
@@ -354,7 +420,9 @@
         el.classList.toggle("active", el.dataset.lang === (isGerman ? "de" : "en"));
       });
       document.documentElement.lang = isGerman ? "de-CH" : "en";
-      document.title = isGerman ? "Support • Datenschutz • Kontakt" : "Support • Privacy • Contact";
+      document.title = isGerman
+        ? "Perfect Gap Tap • Support • Datenschutz • Kontakt"
+        : "Perfect Gap Tap • Support • Privacy • Contact";
     }
 
     toggle.addEventListener("change", () => setLang(toggle.checked));
