@@ -1,209 +1,364 @@
 <!doctype html>
-<html lang="de-CH">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Support • Datenschutz • Kontakt</title>
-  <meta name="description" content="Support, Datenschutz und Kontaktangaben." />
+  <title>Support • Privacy • Contact</title>
+  <meta name="description" content="Support, privacy and contact details." />
+
   <style>
     :root { color-scheme: light dark; }
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; margin: 0; }
-    header, main, footer { max-width: 860px; margin: 0 auto; padding: 24px; }
-    header { padding-top: 24px; }
-    h1 { margin: 10px 0 10px 0; font-size: 1.8rem; }
-    h2 { margin-top: 28px; font-size: 1.2rem; }
-    h3 { margin-top: 18px; font-size: 1rem; }
-    nav a { margin-right: 14px; text-decoration: none; }
-    .card { border: 1px solid rgba(127,127,127,.25); border-radius: 14px; padding: 18px; margin-top: 14px; }
-    .muted { opacity: .75; }
-    ul { padding-left: 18px; }
-    a { word-break: break-word; }
 
-    /* Language switch */
-    .lang-switch {
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(79,140,255,.18), transparent 55%),
+                  radial-gradient(900px 500px at 85% 10%, rgba(120,200,255,.14), transparent 55%),
+                  linear-gradient(180deg, rgba(127,127,127,.06), transparent 40%);
+    }
+
+    .wrap{ max-width: 940px; margin: 0 auto; padding: 28px 18px 44px; }
+
+    header{
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(255,255,255,.55);
+      border-bottom: 1px solid rgba(127,127,127,.18);
+      z-index: 5;
+    }
+    @media (prefers-color-scheme: dark){
+      header{ background: rgba(20,20,20,.55); }
+    }
+
+    .topbar{
       display: flex;
       align-items: center;
-      gap: 10px;
-      justify-content: flex-end;
-    }
-    .switch {
-      position: relative;
-      width: 52px;
-      height: 28px;
-    }
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      inset: 0;
-      background-color: #bbb;
-      border-radius: 34px;
-      transition: .2s;
-    }
-    .slider:before {
-      position: absolute;
-      content: "";
-      height: 22px;
-      width: 22px;
-      left: 3px;
-      bottom: 3px;
-      background-color: white;
-      border-radius: 50%;
-      transition: .2s;
-    }
-    input:checked + .slider {
-      background-color: #4f8cff;
-    }
-    input:checked + .slider:before {
-      transform: translateX(24px);
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      max-width: 940px;
+      margin: 0 auto;
     }
 
-    [data-lang] { display: none; }
-    [data-lang].active { display: block; }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .dot{
+      width: 12px; height: 12px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(79,140,255,1), rgba(120,200,255,1));
+      box-shadow: 0 10px 30px rgba(79,140,255,.35);
+      flex: 0 0 auto;
+    }
+    .brand-title{
+      font-weight: 700;
+      letter-spacing: .2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    nav a{
+      text-decoration: none;
+      margin-right: 14px;
+      opacity: .9;
+    }
+    nav a:hover{ opacity: 1; text-decoration: underline; }
+
+    h1{
+      margin: 18px 0 8px;
+      font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+      letter-spacing: .2px;
+    }
+    .subtitle{ opacity: .78; margin: 0 0 18px; }
+
+    .grid{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    @media (min-width: 860px){
+      .grid{ grid-template-columns: 1fr 1fr; }
+      .span2{ grid-column: 1 / -1; }
+    }
+
+    .card{
+      border: 1px solid rgba(127,127,127,.22);
+      border-radius: 18px;
+      padding: 18px;
+      background: rgba(255,255,255,.60);
+      box-shadow: 0 18px 40px rgba(0,0,0,.06);
+    }
+    @media (prefers-color-scheme: dark){
+      .card{
+        background: rgba(24,24,24,.60);
+        box-shadow: 0 18px 40px rgba(0,0,0,.25);
+      }
+    }
+
+    h2{ margin: 0 0 10px; font-size: 1.15rem; }
+    h3{ margin: 14px 0 8px; font-size: 1rem; opacity: .95; }
+
+    ul{ padding-left: 18px; margin: 8px 0 0; }
+    li{ margin: 6px 0; }
+
+    .muted{ opacity: .78; }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(127,127,127,.22);
+      background: rgba(127,127,127,.08);
+      font-size: .92rem;
+      white-space: nowrap;
+    }
+
+    /* Language switch (EN default, toggle to DE) */
+    .lang{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+    }
+    .lang small{ opacity: .75; }
+
+    .switch{
+      position: relative;
+      width: 58px;
+      height: 30px;
+      flex: 0 0 auto;
+    }
+    .switch input{ opacity: 0; width: 0; height: 0; }
+    .slider{
+      position:absolute; inset:0;
+      cursor:pointer;
+      border-radius: 999px;
+      background: rgba(127,127,127,.35);
+      transition: .2s;
+      border: 1px solid rgba(127,127,127,.25);
+    }
+    .slider:before{
+      content:"";
+      position:absolute;
+      width: 24px; height: 24px;
+      left: 3px; bottom: 3px;
+      border-radius: 50%;
+      background: white;
+      transition: .2s;
+      box-shadow: 0 10px 22px rgba(0,0,0,.18);
+    }
+    input:checked + .slider{
+      background: linear-gradient(135deg, rgba(79,140,255,.95), rgba(120,200,255,.95));
+    }
+    input:checked + .slider:before{
+      transform: translateX(28px);
+    }
+
+    /* Language blocks */
+    [data-lang]{ display:none; }
+    [data-lang].active{ display:block; }
+
+    footer{
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(127,127,127,.18);
+      opacity: .8;
+      font-size: .95rem;
+    }
+
+    a{ word-break: break-word; }
+    code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: .92em;
+    }
   </style>
 </head>
 
 <body>
   <header>
-    <div class="lang-switch">
-      <span>DE</span>
-      <label class="switch">
-        <input type="checkbox" id="langToggle" />
-        <span class="slider"></span>
-      </label>
-      <span>EN</span>
-    </div>
+    <div class="topbar">
+      <div class="brand" aria-label="Site title">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="brand-title">Support • Privacy • Contact</div>
+      </div>
 
-    <!-- DE -->
-    <div data-lang="de" class="active">
-      <h1>Support, Datenschutz und Kontakt</h1>
-      <p class="muted">Diese Seite ist für den App Store gedacht und kann direkt als GitHub-Pages-Website verwendet werden.</p>
-      <nav>
-        <a href="#support-de">Support</a>
-        <a href="#datenschutz-de">Datenschutz</a>
-        <a href="#kontakt-de">Kontaktangaben</a>
-      </nav>
-    </div>
-
-    <!-- EN -->
-    <div data-lang="en">
-      <h1>Support, Privacy and Contact</h1>
-      <p class="muted">This page is intended for the App Store and can be used directly as a GitHub Pages website.</p>
-      <nav>
-        <a href="#support-en">Support</a>
-        <a href="#privacy-en">Privacy</a>
-        <a href="#contact-en">Contact details</a>
-      </nav>
+      <div class="lang" aria-label="Language switch">
+        <span class="pill" title="English">EN</span>
+        <label class="switch" title="Switch language">
+          <!-- Checked = German, Unchecked = English (default) -->
+          <input type="checkbox" id="langToggle" aria-label="Toggle language English/German" />
+          <span class="slider"></span>
+        </label>
+        <span class="pill" title="Deutsch">DE</span>
+      </div>
     </div>
   </header>
 
-  <main>
-    <!-- SUPPORT DE -->
-    <section id="support-de" class="card" data-lang="de" class="active">
-      <h2>Support</h2>
-      <p>Wenn du Hilfe brauchst oder einen Fehler melden möchtest, kontaktiere uns bitte per E-Mail und beschreibe kurz:</p>
-      <ul>
-        <li>Gerät und iOS-Version</li>
-        <li>App-Version</li>
-        <li>Was genau passiert und wie es reproduziert werden kann</li>
-        <li>Optional: Screenshot</li>
-      </ul>
-      <p>Support-E-Mail: <a href="mailto:support@deinedomain.ch">support@deinedomain.ch</a></p>
-    </section>
+  <div class="wrap">
+    <!-- EN HEADER -->
+    <div data-lang="en" class="active">
+      <h1>Support, Privacy and Contact</h1>
+      <p class="subtitle">This page is intended for the App Store and can be hosted via GitHub Pages.</p>
+      <nav aria-label="Navigation">
+        <a href="#support-en">Support</a>
+        <a href="#privacy-en">Privacy</a>
+        <a href="#contact-en">Contact</a>
+      </nav>
+    </div>
 
-    <!-- SUPPORT EN -->
-    <section id="support-en" class="card" data-lang="en">
-      <h2>Support</h2>
-      <p>If you need help or want to report a bug, please contact us by email and include:</p>
-      <ul>
-        <li>Device and iOS version</li>
-        <li>App version</li>
-        <li>What happens and how it can be reproduced</li>
-        <li>Optional: screenshot</li>
-      </ul>
-      <p>Support email: <a href="mailto:support@deinedomain.ch">support@deinedomain.ch</a></p>
-    </section>
+    <!-- DE HEADER -->
+    <div data-lang="de">
+      <h1>Support, Datenschutz und Kontakt</h1>
+      <p class="subtitle">Diese Seite ist für den App Store gedacht und kann über GitHub Pages veröffentlicht werden.</p>
+      <nav aria-label="Navigation">
+        <a href="#support-de">Support</a>
+        <a href="#privacy-de">Datenschutz</a>
+        <a href="#contact-de">Kontaktangaben</a>
+      </nav>
+    </div>
 
-    <!-- PRIVACY DE -->
-    <section id="datenschutz-de" class="card" data-lang="de" class="active">
-      <h2>Datenschutz</h2>
-      <p>Der Schutz deiner Daten ist wichtig. Diese App sammelt oder verkauft keine personenbezogenen Daten für Werbezwecke.</p>
+    <div class="grid">
+      <!-- SUPPORT EN -->
+      <section id="support-en" class="card span2" data-lang="en">
+        <h2>Support</h2>
+        <p>If you need help or want to report a bug, please email us and include:</p>
+        <ul>
+          <li>Your device model and iOS version</li>
+          <li>The app version</li>
+          <li>What happened and how to reproduce it</li>
+          <li>Optional: screenshot</li>
+        </ul>
+        <p style="margin-top:12px;">
+          Email: <a href="mailto:Jesters.crown@icloud.com">Jesters.crown@icloud.com</a>
+        </p>
+      </section>
 
-      <h3>Welche Daten werden verarbeitet?</h3>
-      <ul>
-        <li><strong>In-App-Daten:</strong> Inhalte bleiben grundsätzlich auf deinem Gerät.</li>
-        <li><strong>iCloud (optional):</strong> Bei aktivierter Synchronisation werden Daten in deinem iCloud-Account gespeichert.</li>
-        <li><strong>Support:</strong> Bei Kontaktaufnahme werden die von dir gesendeten Informationen zur Bearbeitung verwendet.</li>
-      </ul>
+      <!-- SUPPORT DE -->
+      <section id="support-de" class="card span2" data-lang="de">
+        <h2>Support</h2>
+        <p>Wenn du Hilfe brauchst oder einen Fehler melden möchtest, schreibe uns bitte eine E-Mail und nenne:</p>
+        <ul>
+          <li>Gerätemodell und iOS-Version</li>
+          <li>App-Version</li>
+          <li>Was genau passiert ist und wie man es nachstellen kann</li>
+          <li>Optional: Screenshot</li>
+        </ul>
+        <p style="margin-top:12px;">
+          E-Mail: <a href="mailto:Jesters.crown@icloud.com">Jesters.crown@icloud.com</a>
+        </p>
+      </section>
 
-      <h3>Berechtigungen</h3>
-      <ul>
-        <li><strong>Kamera und Fotos (optional):</strong> Nur bei Nutzung entsprechender Funktionen.</li>
-      </ul>
+      <!-- PRIVACY EN -->
+      <section id="privacy-en" class="card span2" data-lang="en">
+        <h2>Privacy</h2>
+        <p>
+          This game shows ads using <strong>Google AdMob</strong> and connects to <strong>Apple Game Center</strong>.
+          The game itself does not use the camera.
+        </p>
 
-      <p>Datenschutz-Kontakt: <a href="mailto:privacy@deinedomain.ch">privacy@deinedomain.ch</a></p>
-      <p class="muted">Stand: 16.01.2026</p>
-    </section>
+        <h3>Advertising (Google AdMob)</h3>
+        <p class="muted">
+          AdMob may collect and process information to deliver ads, measure performance, and prevent fraud.
+          This can include device identifiers, IP address, approximate location (derived from IP), and ad interaction data.
+          Depending on your settings and region, ads may be personalized.
+        </p>
+        <ul>
+          <li>Google Privacy Policy: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">policies.google.com/privacy</a></li>
+          <li>Google Ads Settings: <a href="https://adssettings.google.com/" rel="noopener" target="_blank">adssettings.google.com</a></li>
+        </ul>
 
-    <!-- PRIVACY EN -->
-    <section id="privacy-en" class="card" data-lang="en">
-      <h2>Privacy</h2>
-      <p>Your privacy matters. This app does not collect or sell personal data for advertising purposes.</p>
+        <h3>Game Center</h3>
+        <p class="muted">
+          When you use Game Center features (for example leaderboards or achievements), data is handled by Apple and linked to your Apple ID
+          according to your Game Center and Apple account settings.
+        </p>
 
-      <h3>Which data is processed?</h3>
-      <ul>
-        <li><strong>In-app data:</strong> Data you create stays on your device.</li>
-        <li><strong>iCloud (optional):</strong> If enabled, data is stored in your iCloud account.</li>
-        <li><strong>Support:</strong> Information you send is used only to answer your request.</li>
-      </ul>
+        <h3>Contact</h3>
+        <p>
+          Privacy questions: <a href="mailto:Jesters.crown@icloud.com">Jesters.crown@icloud.com</a>
+        </p>
 
-      <h3>Permissions</h3>
-      <ul>
-        <li><strong>Camera and photos (optional):</strong> Only when you use related features.</li>
-      </ul>
+        <p class="muted" style="margin-top:10px;">Last updated: <time datetime="2026-01-16">2026-01-16</time></p>
+      </section>
 
-      <p>Privacy contact: <a href="mailto:privacy@deinedomain.ch">privacy@deinedomain.ch</a></p>
-      <p class="muted">Last updated: 2026-01-16</p>
-    </section>
+      <!-- PRIVACY DE -->
+      <section id="privacy-de" class="card span2" data-lang="de">
+        <h2>Datenschutz</h2>
+        <p>
+          Dieses Spiel zeigt Werbung über <strong>Google AdMob</strong> und verbindet sich automatisch mit <strong>Apple Game Center</strong>.
+          Die Kamera wird nicht verwendet.
+        </p>
 
-    <!-- CONTACT DE -->
-    <section id="kontakt-de" class="card" data-lang="de" class="active">
-      <h2>Kontaktangaben</h2>
-      <p><strong>Verantwortlich:</strong> Dein Name oder Firma</p>
-      <p><strong>E-Mail:</strong> <a href="mailto:kontakt@deinedomain.ch">kontakt@deinedomain.ch</a></p>
-      <p><strong>Adresse:</strong> Strasse 1, 8000 Zürich, Schweiz</p>
-    </section>
+        <h3>Werbung (Google AdMob)</h3>
+        <p class="muted">
+          AdMob kann Informationen verarbeiten, um Werbung anzuzeigen, die Leistung zu messen und Betrug zu verhindern.
+          Dazu können Gerätekennungen, IP-Adresse, ungefähre Standortdaten (aus der IP abgeleitet) sowie Interaktionen mit Werbung gehören.
+          Je nach Region und Einstellungen kann Werbung personalisiert sein.
+        </p>
+        <ul>
+          <li>Google Datenschutzerklärung: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">policies.google.com/privacy</a></li>
+          <li>Google Anzeigen-Einstellungen: <a href="https://adssettings.google.com/" rel="noopener" target="_blank">adssettings.google.com</a></li>
+        </ul>
 
-    <!-- CONTACT EN -->
-    <section id="contact-en" class="card" data-lang="en">
-      <h2>Contact details</h2>
-      <p><strong>Responsible:</strong> Your name or company</p>
-      <p><strong>Email:</strong> <a href="mailto:kontakt@deinedomain.ch">kontakt@deinedomain.ch</a></p>
-      <p><strong>Address:</strong> Street 1, 8000 Zurich, Switzerland</p>
-    </section>
-  </main>
+        <h3>Game Center</h3>
+        <p class="muted">
+          Wenn du Game-Center-Funktionen nutzt (z. B. Bestenlisten oder Erfolge), werden Daten von Apple verarbeitet und mit deiner Apple-ID verknüpft,
+          gemäss deinen Game-Center- und Apple-Account-Einstellungen.
+        </p>
 
-  <footer class="muted">
-    <p>© <span id="year"></span> Deine App</p>
-  </footer>
+        <h3>Kontakt</h3>
+        <p>
+          Fragen zum Datenschutz: <a href="mailto:Jesters.crown@icloud.com">Jesters.crown@icloud.com</a>
+        </p>
+
+        <p class="muted" style="margin-top:10px;">Stand: <time datetime="2026-01-16">16.01.2026</time></p>
+      </section>
+
+      <!-- CONTACT EN -->
+      <section id="contact-en" class="card" data-lang="en">
+        <h2>Contact</h2>
+        <p><strong>Email:</strong> <a href="mailto:Jesters.crown@icloud.com">Jesters.crown@icloud.com</a></p>
+        <p class="muted">You can use this email for support and privacy requests.</p>
+      </section>
+
+      <!-- CONTACT DE -->
+      <section id="contact-de" class="card" data-lang="de">
+        <h2>Kontaktangaben</h2>
+        <p><strong>E-Mail:</strong> <a href="mailto:Jesters.crown@icloud.com">Jesters.crown@icloud.com</a></p>
+        <p class="muted">Diese E-Mail gilt für Support- und Datenschutzanfragen.</p>
+      </section>
+    </div>
+
+    <footer class="muted">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+        <div>© <span id="year"></span></div>
+        <div class="pill">EN default • Toggle to DE</div>
+      </div>
+    </footer>
+  </div>
 
   <script>
     const toggle = document.getElementById("langToggle");
-    const sections = document.querySelectorAll("[data-lang]");
+    const blocks = document.querySelectorAll("[data-lang]");
 
-    function updateLanguage(isEnglish) {
-      sections.forEach(el => {
-        el.classList.toggle("active", el.dataset.lang === (isEnglish ? "en" : "de"));
+    // unchecked = English (default), checked = German
+    function setLang(isGerman) {
+      blocks.forEach(el => {
+        el.classList.toggle("active", el.dataset.lang === (isGerman ? "de" : "en"));
       });
-      document.documentElement.lang = isEnglish ? "en" : "de-CH";
+      document.documentElement.lang = isGerman ? "de-CH" : "en";
+      document.title = isGerman ? "Support • Datenschutz • Kontakt" : "Support • Privacy • Contact";
     }
 
-    toggle.addEventListener("change", () => updateLanguage(toggle.checked));
-    updateLanguage(false);
+    toggle.addEventListener("change", () => setLang(toggle.checked));
+    setLang(false); // EN by default
 
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
